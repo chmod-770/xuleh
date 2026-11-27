@@ -1,0 +1,13 @@
+FROM centos:stream10
+
+RUN dnf -y update && dnf -y install \
+	systemd openssh-server ncurses \
+	sudo curl \
+	traceroute mtr iproute bind-utils iputils && dnf clean all
+ 
+RUN adduser -m -s /bin/bash etho && \
+	echo "etho ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/etho
+
+ENV container=docker
+
+CMD [ "/lib/systemd/systemd" ]
