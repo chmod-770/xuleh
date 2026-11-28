@@ -37,9 +37,9 @@ for img in "${images[@]}"; do
 
   if ! podman image exists "${img}:${tag}"; then
      podman build -t "${img}:${tag}" "${cont_path}/${img%:*}" || exit
-     echo -e "\t ${img}:${tag} \tCreated - OK"
+     echo -e "-> ${img}:${tag}\n\tCreated - OK"
   else
-     echo -e "\t ${img}:${tag} \tExists  - OK"
+     echo -e "-> ${img}:${tag}\n\tExists  - OK"
   fi
 done
 
