@@ -35,11 +35,11 @@ ex.:
 ```sh
 $ ansible all -i hosts -m ping
 ```
--i  -> inventory
-all -> targets/maquinas alvo
--m  -> modules
--u  -> remote user
--> aparentemente a ordem das flags nao sao um problema
+- -i hosts -> inventory ('hosts' eh o arquivo)
+- all -> targets/maquinas alvo
+- -m  -> modules
+- -u  -> remote user
+- -> aparentemente a ordem das flags nao sao um problema
 
 
 primeiro comandin (na vdd eh o segundo)
@@ -54,7 +54,7 @@ oq esse codigo faz:
 - -u -> remote user
 - -m shell -> modulo shell
 - -a "..." -> argumentos para o modulo
-e a saida foi exatamente essa
+- e a saida foi exatamente essa:
 
 ```sh
 r2 | CHANGED | rc=0 >>
