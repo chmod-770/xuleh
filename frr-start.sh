@@ -28,7 +28,7 @@ while [ $c -lt $length ]; do
   cmd_run_args=(
     run -d -ti --name "${rX}" -h "${rX}"
     --network "${mgmt_name}" --ip6 "${ip_mgmt}"
-    -v "${vol_dir}:/etc/frr:z" "frr:centos10"
+    -v "${vol_dir}:/etc/frr:z" "frr"
   )
   echo "podman ${cmd_run_args[@]}"
   podman "${cmd_run_args[@]}"

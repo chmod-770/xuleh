@@ -29,7 +29,7 @@ $ podman exec -ti ansible bash
 bash # su - ansible
 [ansible@ansible ~]$ ssh-keygen
 ...
-[ click em enter 3 vezes ]
+[ click 'enter' 3 vezes ]
 ...
 +----[SHA256]-----+
 [ansible@ansible ~]$
@@ -42,7 +42,7 @@ $ ANS_PUB_KEY=$(podman exec -ti ansible bash -c 'cat /home/ansible/.ssh/id_ed255
 $ # 4 eh o numero q ta no frr-start -> 4 instancias
 $ # 'etho' eh o usuario do conatiner frr
 $ # '$ANS_PUB_KEY' eh a chave pub do cont ansible
-$ ./setup-frr.sh 4 etho $ANS_PUB_KEY
+$ ./setup-frr.sh 4 etho "${ANS_PUB_KEY}"
 ```
 
 Ate aqui, temos um setup basico de edge routers e um ansible n~ao configurado.

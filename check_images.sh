@@ -33,7 +33,7 @@ for img in "${images[@]}"; do
   tag_file="${cont_path}/${img}/tag"
   tag=""
 
-  [ -f "${tag_file}" ] && tag=$(<"${tag_file}" ) || tag="centos10"
+  [ -f "${tag_file}" ] && tag=$(<"${tag_file}" ) || tag="latest"
 
   if ! podman image exists "${img}:${tag}"; then
      podman build -t "${img}:${tag}" "${cont_path}/${img%:*}" || exit

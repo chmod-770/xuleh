@@ -1,4 +1,4 @@
-FROM xuleh:centos10
+FROM xuleh
 
 RUN curl -O https://rpm.frrouting.org/repo/frr-stable-repo.el10.noarch.rpm && \
 dnf -y install ./frr-stable* && rm ./frr-stable* && \

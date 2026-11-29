@@ -10,10 +10,10 @@ fi
 cmd_args=( run -d -ti
   -v "${vol_path}:/home/ansible:z"
   --name "ansible"
-  --hostname "ansible" 
+  --hostname "centos10" 
   --network node0
   --ip6 "fd00:f0da:5e:f000::cafe"
-  "ansible:centos10"
+  "ansible"
 )
 
 echo "podman ${cmd_args[@]}"
