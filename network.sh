@@ -52,7 +52,7 @@ until [ $c -eq $sub_counter ]; do
   hc=$( printf '%x' "$c")
   s="${subnet/X/$hc}"
 
-  cmd_args=(network create --ignore --internal --ipv6 --gateway "${s%/64}fffe" --subnet "$s" "$n")
+  cmd_args=(network create --ignore --ipv6 --gateway "${s%/64}fffe" --subnet "$s" "$n")
   echo "podman ${cmd_args[@]}"
   podman "${cmd_args[@]}"
 
