@@ -1,0 +1,37 @@
+---
+- name: Setup Frr
+  hosts: frr
+  become: true
+ 
+  tasks:
+    - name: Download frr-stable.repo
+      ansible.builtin.get_url:
+        url: https://rpm.frrouting.org/repo/frr-stable-repo.el10.noarch.rpm
+        dest: /tmp/frr-stable.rpm
+    - name: dnf install repo
+      ansible.builtin.dnf:
+        name: /tmp/frr-stable.rpm
+        state: present
+        disable_gpg_check: true
+    - name: dnf install frr & tools
+      ansible.builtin.dnf:
+        name:
+          - frr
+          - frr-pythontools
+        state: latest
+    - name: enable OSPFv3 daemon in2 frr
+      ansible.builtin.lineinfile:
+        path: /etc/frr/daemons
+        regexp: '^ospf6d='
+        line: 'ospf6d=yes'
+    - name: enable BGP daemon in2 frr
+      ansible.builtin.lineinfile:
+        path: /etc/frr/daemons
+        regexp: '^bgpd='
+        line: 'bgpd=yes'
+    - name: Enable Frr Service
+      ansible.builtin.systemd_service:
+        name: frr
+        state: started
+        enabled: true
+
