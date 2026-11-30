@@ -7,44 +7,32 @@ primeiro tornamos os scripts executaveis
 $ chmod +x *.sh
 ```
 
- depois criamos as imagens localmente
+ e entao buildamos as images
 ```sh
 $ ./chech_images.sh
 ```
 
-entao subimos os containers frr
+em seguida subimos os containers e networks.
+sao um rede de mgmt (fd00:f000::/64) e as seguintes corespondem a rX <-> rY
 ```sh
 $ ./frr-start.sh
 ```
 
-em seguida subimos um container com ansible
+so entao subimos um container que executara o ansible
+obs: so tem uma imagem, e tds os containers tem ansible, porem so um executará de fato
 ```sh
 $ ./ansible-start.sh
 ```
 
-precisamos entrar no cont ansible e criar as chaves ssh.
-vamos deixar as chaves sem senha, ate pq nao faria muito sentido XD
+*setup-frr.sh* setta a chave do host *ansible* na home dos outros containes
+e habilita o sshd de cada container. só assim poderemos rodar o ansible tranquilamente
 ```sh
-$ podman exec -ti ansible bash
-bash # su - ansible
-[ansible@ansible ~]$ ssh-keygen
-...
-[ click 'enter' 3 vezes ]
-...
-+----[SHA256]-----+
-[ansible@ansible ~]$
+$ ./setup-frr.sh 4 etho
 ```
+ate aqui,ja temos os containers, porem nao temos mais o frr pre instalado.
+copie o arquivo frr-playbook.yaml para o host *ansible*, vrie tambem um file *hosts*
+e add os ip's ou hostnames dos outros containers. em seguida de um ping com `ansible all -i hosts -m ping` e se td tiver certo, execute `ansible-playbook -i hosts playbook.yaml`.
+esse comando instalara o repo, pacote e tools do frr, tambem habilitara os daemons ospfv3 e bgp, e por ultimo subirá o servico com systemd.
 
-*setup-frr.sh* setta a chave do ansible no home dos users
-e habilita o sshd de cada container com frr
-```sh
-$ ANS_PUB_KEY=$(podman exec -ti ansible bash -c 'cat /home/ansible/.ssh/id_ed25519.pub')
-$ # 4 eh o numero q ta no frr-start -> 4 instancias
-$ # 'etho' eh o usuario do conatiner frr
-$ # '$ANS_PUB_KEY' eh a chave pub do cont ansible
-$ ./setup-frr.sh 4 etho "${ANS_PUB_KEY}"
-```
-
-Ate aqui, temos um setup basico de edge routers e um ansible n~ao configurado.
-proximo passo eh fazer com que o ansible setup (nao sei o verbo pra isso) os frr,
-desde os daemons ate o ospf
+---
+ate aq, temos um host ansible, e um bucado de host frr, porem ainda ele nao fazem muita coisa
