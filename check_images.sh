@@ -27,7 +27,7 @@ cont_path="${1:-contFiles}"
 
 
 # pega os sub dir como nome da imagem
-images=( $(ls "${cont_path}") )
+images=( $(ls -r "${cont_path}") )
 
 for img in "${images[@]}"; do
   tag_file="${cont_path}/${img}/tag"

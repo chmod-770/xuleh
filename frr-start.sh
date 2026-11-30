@@ -4,7 +4,7 @@
 set -euo pipefail
 
 # f000 -> node0 -> mgmt
-# f00X -> rX subnet peer rX+1 (r1<->r2...)
+# f00X -> rX subnet peer rX+1 (r1<->r2<->rN<->r1)
 #
 subnet_templ="fd00:f0da:5e:f00X::/64"
 subnet_templ_mgmt="fd00:f0da:5e:f000::/64"
@@ -22,13 +22,12 @@ while [ $c -lt $length ]; do
   subnet_nodeX="${subnet_templ/X/$c}"
   ip_nodeX="${subnet_nodeX%/64}1"
   
-  vol_dir="${volume_basepath}/${rX}/"
-  mkdir -p $vol_dir 
 
   cmd_run_args=(
-    run -d -ti --name "${rX}" -h "${rX}"
+    run -d -ti --name "${rX}" --hostname "${rX}"
+    --cap-add=cap_net_admin,cap_net_raw,cap_sys_admin
     --network "${mgmt_name}" --ip6 "${ip_mgmt}"
-    -v "${vol_dir}:/etc/frr:z" "frr"
+    "xuleh"
   )
   echo "podman ${cmd_run_args[@]}"
   podman "${cmd_run_args[@]}"
