@@ -3,6 +3,13 @@
 # para o script se de erro de pipe, var...
 set -euo pipefail
 
+USAGE_MSG="Usage\n\t$0 [containers num]"
+
+function usage(){
+	echo -e "$USAGE_MSG"
+	exit 2
+}
+
 # f000 -> node0 -> mgmt
 # f00X -> rX subnet peer rX+1 (r1<->r2<->rN<->r1)
 #
@@ -10,7 +17,14 @@ subnet_templ="fd00:f0da:5e:f00X::/64"
 subnet_templ_mgmt="fd00:f0da:5e:f000::/64"
 volume_basepath="./volumes"
 mgmt_name="node0"
+
 length=5
+
+if [ $# -gt 1 ]; then
+	usage
+elif [ $# -eq 1 ]; then
+	length=$1
+fi
 
 ./network.sh "${subnet_templ}" ${length} "node"
 
